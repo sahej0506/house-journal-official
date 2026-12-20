@@ -82,3 +82,30 @@ h1,h2,h3,.brandWords,.loaderWord{letter-spacing:-.035em}
 .reviewPrivacy{font-size:9px;line-height:1.6;color:#887d70}
 @media(max-width:800px){.reviewsSection{padding:78px 7vw}.reviewsHeading{display:grid;gap:22px}.reviewsLayout{grid-template-columns:1fr}.reviewTrust{max-width:260px}}
 @media(max-width:600px){.introSection,.servicesSection,.processSection,.showcaseSection,.reelsSection,.estimatorSection,.contactSection{padding-top:72px;padding-bottom:72px}.materialsSection{padding-top:70px;padding-bottom:70px}.reviewsSection{padding-top:70px;padding-bottom:70px}.reviewCard,.reviewEmpty,.reviewForm{padding:19px}.brandLogo{width:43px;height:43px}}
+
+/* House Journal: warmer architectural visual direction */
+:root{--bg:#171512;--panel:#211e19;--panel2:#29241e;--gold:#c9a875;--gold2:#ead4ae;--text:#f5f0e7;--muted:#b8ad9d;--line:#514536}
+body{background:#171512;color:var(--text)}
+.siteHeader{background:#171512bb;border-bottom-color:#d9c39b24}
+.hero{background:#181511;isolation:isolate}
+.heroSlides{position:absolute;inset:0;z-index:0;overflow:hidden}
+.heroSlide{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;animation:heroCrossfade 24s infinite;transform:scale(1.04)}
+.heroSlideOne{background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90');animation-delay:0s}
+.heroSlideTwo{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90');animation-delay:8s}
+.heroSlideThree{background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2200&q=90');animation-delay:16s}
+@keyframes heroCrossfade{0%,28%{opacity:0}5%,23%{opacity:1}33%,100%{opacity:0}}
+.heroImageShade{position:absolute;inset:0;background:linear-gradient(90deg,#12100df2 0%,#171410d9 35%,#17141066 72%,#17141045 100%),linear-gradient(0deg,#171512a6,transparent 45%)}
+.heroGrid{opacity:.07;z-index:1}.heroCopy{z-index:3}.heroIndex{z-index:3}
+.hero h1{color:#f5eee2;text-shadow:0 4px 25px #0008}.heroText{color:#e1d6c7}
+.architecture{display:none}
+.heroActions{flex-wrap:wrap}
+.heroActions .buttonOutline{border-color:#dfc69d;color:#f1ddbd}
+.introSection,.servicesSection,.processSection{background:#1a1814}
+.showcaseSection,.reelsSection{background:#201c17}
+.estimatorSection{background:linear-gradient(120deg,#282219,#171512)}
+.materialsSection{background:#242019}
+.siteHeader nav a{color:#e4d9c9}
+.buttonOutline{border-color:#9c8058;color:#ead4ae}
+.reelSlot{border-radius:24px}
+.heroSlide{will-change:opacity,transform}
+@media(prefers-reduced-motion:reduce){.heroSlide{animation:none}.heroSlideOne{opacity:1}}
