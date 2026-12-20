@@ -1,126 +1,35 @@
 "use client";
-
-import { useEffect, useState } from "react";
-
-const WA = "https://wa.me/919445439261?text=";
-const projects = [
-  { title: "Living spaces", type: "RESIDENTIAL", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85", note: "Warm material palettes · Layered lighting" },
-  { title: "Material stories", type: "SURFACES & FINISHES", image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85", note: "Feature walls · Louvers · Decorative panels" },
-  { title: "Work & hospitality", type: "COMMERCIAL", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85", note: "Purposeful spaces · Considered details" },
-  { title: "Kitchens & storage", type: "CUSTOM INTERIORS", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=85", note: "Modular kitchens · Wardrobes · Smart storage" },
+import { useEffect, useMemo, useState } from "react";
+const WA="https://wa.me/919445439261?text=";
+const projects=[
+ {title:"The warm minimal home",kind:"Living rooms",tag:"RESIDENTIAL",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85",desc:"Layered neutrals, warm light and thoughtful proportions."},
+ {title:"A quieter kind of luxury",kind:"Living rooms",tag:"RESIDENTIAL",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",desc:"Natural textures and a restrained material palette."},
+ {title:"Material in focus",kind:"Materials",tag:"SURFACE DESIGN",image:"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85",desc:"A study of texture, finish and tonal contrast."},
+ {title:"The considered kitchen",kind:"Kitchens",tag:"CUSTOM INTERIORS",image:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1400&q=85",desc:"Clean lines, practical storage and enduring finishes."},
+ {title:"Work, reimagined",kind:"Commercial",tag:"COMMERCIAL",image:"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85",desc:"A focused environment with warmth and clarity."},
+ {title:"Details that define",kind:"Materials",tag:"MATERIAL STUDY",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=85",desc:"Finishes and details that give a space its identity."}
 ];
-
-export default function Home() {
-  const [loading, setLoading] = useState(true);
-  const [active, setActive] = useState(0);
-  const [property, setProperty] = useState("Apartment");
-  const [service, setService] = useState("Complete interiors");
-  const [design, setDesign] = useState("2D + 3D design");
-  const [area, setArea] = useState("1200");
-  const [budget, setBudget] = useState("₹5–10 lakh");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 1700);
-    const interval = window.setInterval(() => setActive((v) => (v + 1) % projects.length), 5000);
-    return () => { window.clearTimeout(timer); window.clearInterval(interval); };
-  }, []);
-
-  const sendEnquiry = () => {
-    const message = [
-      "Hello House Journal, I'd like to discuss a project.",
-      `Name: ${name || "Not provided"}`, `Phone: ${phone || "Not provided"}`,
-      `Property: ${property}`, `Requirement: ${service}`, `Design: ${design}`,
-      `Approx. area: ${area} sq.ft.`, `Budget: ${budget}`,
-    ].join("\n");
-    window.open(WA + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-  };
-
-  return (
-    <main>
-      <div className={`preloader ${loading ? "" : "preloaderDone"}`} aria-hidden={!loading}>
-        <div className="loaderMark"><span/><span/><span/><span/></div>
-        <div className="loaderWord">HOUSE JOURNAL</div>
-        <div className="loaderLine">INTERIORS · MATERIALS · DESIGN</div>
-        <div className="loaderProgress"><i/></div>
-      </div>
-
-      <header className="siteHeader">
-        <a className="brand" href="#top"><span className="brandSymbol">H<span>J</span></span><span className="brandWords">HOUSE JOURNAL<small>INTERIORS THAT INSPIRE LIVING</small></span></a>
-        <nav><a href="#approach">Approach</a><a href="#work">Portfolio</a><a href="#services">Services</a><a href="#estimator">Design enquiry</a></nav>
-        <a className="headerCta" href="#contact">Start a project <span>↗</span></a>
-      </header>
-
-      <section className="hero" id="top">
-        <div className="heroGrid"/>
-        <div className="heroCopy">
-          <p className="eyebrow"><i/> CHENNAI · INTERIOR DESIGN & MATERIALS</p>
-          <h1>Spaces made<br/>to feel <em>extraordinary.</em></h1>
-          <p className="heroText">Considered interiors. Distinctive materials. Thoughtful execution. We bring every layer of your space together.</p>
-          <div className="heroActions"><a className="button buttonGold" href="#work">Explore our work <span>↗</span></a><a className="textLink" href="#approach">Discover House Journal <span>↓</span></a></div>
-          <div className="heroFoot"><span>01 / DESIGN WITH INTENTION</span><span>SCROLL TO EXPLORE ↓</span></div>
-        </div>
-        <div className="architecture" aria-hidden="true">
-          <div className="orbit orbitOne"/><div className="orbit orbitTwo"/>
-          <div className="archCube"><div className="cubeFace front"/><div className="cubeFace side"/><div className="cubeFace top"/></div>
-          <div className="archFrame frameA"/><div className="archFrame frameB"/><div className="archDot dotA"/><div className="archDot dotB"/>
-          <div className="archCaption">FORM / LIGHT / MATERIAL</div>
-        </div>
-        <div className="heroIndex">H J <span>—</span> 2026</div>
-      </section>
-
-      <div className="marquee"><div>DESIGN WITH PURPOSE <b>✳</b> MATERIALS WITH CHARACTER <b>✳</b> SPACES THAT INSPIRE <b>✳</b> DESIGN WITH PURPOSE <b>✳</b> MATERIALS WITH CHARACTER <b>✳</b> SPACES THAT INSPIRE <b>✳</b></div></div>
-
-      <section className="introSection" id="approach">
-        <div className="sectionKicker">01 / THE HOUSE JOURNAL APPROACH</div>
-        <div className="introGrid"><h2>More than a look.<br/><em>A feeling.</em></h2><div><p className="lead">A well-designed space should feel considered from the first sketch to the final finish.</p><p>House Journal brings interior design, material selection and execution into one considered process — creating spaces that feel personal, work beautifully and age gracefully.</p><a className="underLink" href="#services">Discover what we do <span>↗</span></a></div></div>
-        <div className="values"><div><b>01</b><span>Design-led thinking</span></div><div><b>02</b><span>Material intelligence</span></div><div><b>03</b><span>Detail-conscious execution</span></div></div>
-      </section>
-
-      <section className="portfolioSection" id="work">
-        <div className="sectionTop"><div><div className="sectionKicker">02 / PORTFOLIO</div><h2>Spaces worth<br/><em>remembering.</em></h2></div><p>Explore the kinds of spaces and finishes we work with. Our verified project photography and case studies will be added as the portfolio is curated.</p></div>
-        <div className="portfolioFeature">
-          <div className="portfolioImage" style={{backgroundImage:`url(${projects[active].image})`}}/>
-          <div className="portfolioOverlay"/>
-          <div className="portfolioMeta"><span>{projects[active].type}</span><h3>{projects[active].title}</h3><p>{projects[active].note}</p><small>VISUAL DIRECTION / REFERENCE IMAGE</small></div>
-          <div className="portfolioCount">0{active + 1} <i>/ 0{projects.length}</i></div>
-        </div>
-        <div className="portfolioThumbs">{projects.map((p, i) => <button key={p.title} className={active === i ? "thumb activeThumb" : "thumb"} onClick={() => setActive(i)}><span>0{i+1}</span>{p.title}<b>↗</b></button>)}</div>
-      </section>
-
-      <section className="servicesSection" id="services">
-        <div className="sectionKicker">03 / WHAT WE DO</div><h2>Every detail,<br/><em>in harmony.</em></h2>
-        <div className="serviceGrid">
-          <article className="serviceCard"><div className="serviceNo">01</div><div className="lineIcon">⌂</div><h3>Residential interiors</h3><p>Homes shaped around your routines, preferences and the way you want to live.</p><a href="#estimator">Explore service ↗</a></article>
-          <article className="serviceCard"><div className="serviceNo">02</div><div className="lineIcon">▱</div><h3>Commercial spaces</h3><p>Workplaces and customer-facing environments with clarity, character and purpose.</p><a href="#estimator">Explore service ↗</a></article>
-          <article className="serviceCard"><div className="serviceNo">03</div><div className="lineIcon">◈</div><h3>2D & 3D design</h3><p>Space planning and visualisation to help you make confident decisions before execution.</p><a href="#estimator">Explore service ↗</a></article>
-          <article className="serviceCard"><div className="serviceNo">04</div><div className="lineIcon">▦</div><h3>Materials & surfaces</h3><p>WPC louvers, fluted panels, UV marble sheets and decorative surface solutions.</p><a href="#materials">Explore materials ↗</a></article>
-        </div>
-      </section>
-
-      <section className="materialsSection" id="materials"><div className="materialsVisual"><div className="materialTile tileOne"/><div className="materialTile tileTwo"/><div className="materialTile tileThree"/></div><div className="materialsCopy"><div className="sectionKicker">04 / MATERIAL LIBRARY</div><h2>Texture is<br/><em>the detail.</em></h2><p>From subtle grooves to statement surfaces, the right material gives a room its identity.</p><div className="materialList"><span>WPC & wood-finish louvers</span><span>Fluted & charcoal panels</span><span>UV marble & decorative sheets</span><span>Ceiling and wall finishes</span></div><a className="button buttonOutline" href="#contact">Request the material catalogue ↗</a></div></section>
-
-      <section className="estimatorSection" id="estimator">
-        <div className="sectionKicker">05 / YOUR PROJECT STARTS HERE</div><div className="estimatorGrid"><div><h2>Let's shape your<br/><em>first brief.</em></h2><p className="lead">A few details help us understand the space, the design support you need and the next best step.</p><p className="finePrint">This is a project brief builder, not an automated price promise. Final estimates are prepared after scope discussion, measurements and material selection.</p></div>
-          <div className="estimatorForm">
-            <label>Your name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Name"/></label>
-            <label>Phone number<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91" inputMode="tel"/></label>
-            <label>Property type<select value={property} onChange={e=>setProperty(e.target.value)}><option>Apartment</option><option>Independent house</option><option>Villa</option><option>Office</option><option>Retail / commercial</option></select></label>
-            <label>What do you need?<select value={service} onChange={e=>setService(e.target.value)}><option>Complete interiors</option><option>Selected room interiors</option><option>Modular kitchen / wardrobes</option><option>Decorative panels & materials</option><option>Commercial interiors</option></select></label>
-            <label>Design support<select value={design} onChange={e=>setDesign(e.target.value)}><option>2D + 3D design</option><option>2D layout</option><option>3D visualisation</option><option>Design + execution</option><option>Material supply only</option></select></label>
-            <label>Approximate area (sq.ft.)<input value={area} onChange={e=>setArea(e.target.value.replace(/[^0-9]/g,""))} inputMode="numeric" placeholder="e.g. 1200"/></label>
-            <label className="fullField">Expected budget<select value={budget} onChange={e=>setBudget(e.target.value)}><option>Not decided yet</option><option>Below ₹5 lakh</option><option>₹5–10 lakh</option><option>₹10–20 lakh</option><option>₹20–35 lakh</option><option>₹35 lakh+</option></select></label>
-            <button className="button buttonGold submitButton" onClick={sendEnquiry}>Send project brief on WhatsApp <span>↗</span></button>
-          </div>
-        </div>
-      </section>
-
-      <section className="processSection"><div className="sectionKicker">06 / A CLEARER PROCESS</div><h2>From first thought<br/><em>to final detail.</em></h2><div className="processGrid"><div><b>01</b><h3>Understand</h3><p>We learn about your space, needs, preferences and budget.</p></div><div><b>02</b><h3>Design</h3><p>We develop layouts, visual direction and material choices.</p></div><div><b>03</b><h3>Refine</h3><p>We align the scope, measurements, finishes and estimate.</p></div><div><b>04</b><h3>Execute</h3><p>We coordinate the agreed work through to completion.</p></div></div></section>
-
-      <section className="contactSection" id="contact"><div className="contactOrb"/><div className="sectionKicker">07 / START A CONVERSATION</div><h2>Your space.<br/><em>Our next story.</em></h2><p>Tell us what you're imagining. We'll take it from there.</p><div className="contactActions"><a className="button buttonGold" href={WA + encodeURIComponent("Hello House Journal, I'd like to discuss an interior project.")}>WhatsApp House Journal ↗</a><a className="button buttonOutline" href="https://www.instagram.com/_house_journal_/" target="_blank" rel="noreferrer">Follow on Instagram ↗</a></div><div className="contactDetails"><span>CHENNAI · TAMIL NADU</span><span>INTERIORS THAT INSPIRE LIVING</span></div></section>
-      <footer className="footer"><a className="brand" href="#top"><span className="brandSymbol">H<span>J</span></span><span className="brandWords">HOUSE JOURNAL<small>INTERIORS THAT INSPIRE LIVING</small></span></a><p>Thoughtful interiors. Distinctive materials. Spaces that feel like yours.</p><div><a href="#work">Portfolio</a><a href="#services">Services</a><a href="#estimator">Project brief</a><a href="https://www.instagram.com/_house_journal_/" target="_blank" rel="noreferrer">Instagram ↗</a></div><small>© 2026 HOUSE JOURNAL. ALL RIGHTS RESERVED.</small></footer>
-      <a className="floatingWhatsApp" href={WA + encodeURIComponent("Hi House Journal, I'd like to discuss a project.")} aria-label="WhatsApp">↗</a>
-    </main>
-  );
+const filters=["All","Living rooms","Kitchens","Materials","Commercial"];
+export default function Home(){
+ const [loading,setLoading]=useState(true),[active,setActive]=useState(0),[filter,setFilter]=useState("All"),[spin,setSpin]=useState(0);
+ const [mode,setMode]=useState("3D Design"),[rooms,setRooms]=useState(3),[area,setArea]=useState(1200),[property,setProperty]=useState("Apartment"),[budget,setBudget]=useState("₹5–10 lakh"),[name,setName]=useState(""),[phone,setPhone]=useState("");
+ useEffect(()=>{const t=setTimeout(()=>setLoading(false),1900);return()=>clearTimeout(t)},[]);
+ const visible=useMemo(()=>projects.filter(p=>filter==="All"||p.kind===filter),[filter]);
+ const estimate=mode==="3D Design"?rooms*4999:mode==="Interior Execution"?area*1500:0;
+ const send=()=>{const msg=["Hello House Journal, I'd like to discuss a project.",`Name: ${name||"Not provided"}`,`Phone: ${phone||"Not provided"}`,`Property: ${property}`,`Requirement: ${mode}`,`Rooms: ${rooms}`,`Approx. area: ${area} sq.ft.`,`Budget: ${budget}`,`Indicative planning figure shown: ${mode==="2D Design"?"Quote requested": "₹"+estimate.toLocaleString("en-IN")}`].join("\n");window.open(WA+encodeURIComponent(msg),"_blank","noopener,noreferrer")};
+ return <main>
+ <div className={`preloader ${loading?"":"preloaderDone"}`}><div className="loaderMark"><i/><i/><i/><i/><b>H·J</b></div><div className="loaderWord">HOUSE JOURNAL</div><div className="loaderLine">A STUDY IN SPACE · FORM · FEELING</div><div className="loaderProgress"><i/></div></div>
+ <header className="siteHeader"><a className="brand" href="#top"><span className="brandSymbol">H<span>J</span></span><span className="brandWords">HOUSE JOURNAL<small>INTERIORS THAT INSPIRE LIVING</small></span></a><nav><a href="#approach">Studio</a><a href="#work">Portfolio</a><a href="#services">Expertise</a><a href="#estimator">Cost planner</a></nav><a className="headerCta" href="#contact">Start a project <span>↗</span></a></header>
+ <section className="hero" id="top"><div className="heroGrid"/><div className="heroCopy"><p className="eyebrow"><i/> CHENNAI · INTERIOR DESIGN · MATERIALS</p><h1>Spaces made<br/>to feel <em>extraordinary.</em></h1><p className="heroText">We bring architecture, materiality and the smallest details into one considered experience — from the first sketch to the final finish.</p><div className="heroActions"><a className="button buttonGold" href="#work">Explore the journal <span>↗</span></a><a className="textLink" href="#approach">Discover our approach <span>↓</span></a></div><div className="heroFoot"><span>01 / DESIGN WITH INTENTION</span><span>SCROLL TO EXPLORE ↓</span></div></div><div className="architecture" aria-hidden="true"><div className="orbit orbitOne"/><div className="orbit orbitTwo"/><div className="archCube"><div className="cubeFace front"/><div className="cubeFace side"/><div className="cubeFace top"/></div><div className="archFrame frameA"/><div className="archFrame frameB"/><div className="archDot dotA"/><div className="archDot dotB"/><div className="archCaption">FORM / LIGHT / MATERIAL</div></div><div className="heroIndex">H J <span>—</span> 2026</div></section>
+ <div className="marquee"><div>DESIGN WITH PURPOSE <b>✳</b> MATERIALS WITH CHARACTER <b>✳</b> SPACES THAT INSPIRE <b>✳</b> DESIGN WITH PURPOSE <b>✳</b> MATERIALS WITH CHARACTER <b>✳</b> SPACES THAT INSPIRE <b>✳</b></div></div>
+ <section className="introSection" id="approach"><div className="sectionKicker">01 / THE HOUSE JOURNAL APPROACH</div><div className="introGrid"><h2>More than a look.<br/><em>A feeling.</em></h2><div><p className="lead">A well-designed space should feel considered from the first sketch to the final finish.</p><p>House Journal brings interior design, material selection and execution into one considered process — creating spaces that feel personal, work beautifully and age gracefully.</p><a className="underLink" href="#services">Discover what we do <span>↗</span></a></div></div><div className="values"><div><b>01</b><span>Design-led thinking</span></div><div><b>02</b><span>Material intelligence</span></div><div><b>03</b><span>Detail-conscious execution</span></div></div></section>
+ <section className="showcaseSection"><div className="showcaseHeading"><div><div className="sectionKicker">02 / THE SPATIAL EXPERIENCE</div><h2>Explore the space<br/><em>in another dimension.</em></h2></div><p>Move through our visual direction. Select a frame to bring it forward.</p></div><div className="carousel3d"><div className="carouselAura"/>{projects.map((p,i)=><button key={p.title} className={`carouselCard ${i===active?"isActive":""}`} style={{"--offset":i-active,"--image":`url(${p.image})` } as React.CSSProperties} onClick={()=>setActive(i)}><span className="cardNo">0{i+1} / 0{projects.length}</span><span className="cardInfo"><small>{p.tag}</small><b>{p.title}</b><i>View frame ↗</i></span></button>)}</div><div className="carouselControls"><button onClick={()=>setActive((active+projects.length-1)%projects.length)} aria-label="Previous project">←</button><div>{projects.map((p,i)=><button key={p.title} aria-label={`Show ${p.title}`} className={active===i?"dotActive":""} onClick={()=>setActive(i)}/>)}</div><button onClick={()=>setActive((active+1)%projects.length)} aria-label="Next project">→</button></div><div className="showcaseCaption"><span>{projects[active].kind.toUpperCase()}</span><p>{projects[active].desc}</p><small>VISUAL REFERENCE · NOT A CLAIM OF COMPLETED CLIENT WORK</small></div></section>
+ <section className="portfolioSection" id="work"><div className="sectionTop"><div><div className="sectionKicker">03 / PORTFOLIO & INSPIRATION</div><h2>Every space has<br/><em>a point of view.</em></h2></div><p>Explore our visual direction by space and material. Verified House Journal project case studies will replace these reference visuals as the portfolio is curated.</p></div><div className="filterBar">{filters.map(f=><button key={f} className={filter===f?"filterActive":""} onClick={()=>{setFilter(f);setSpin(spin+1)}}>{f}</button>)}</div><div className="galleryGrid">{visible.map((p,i)=><article className="galleryItem" key={p.title}><div className="galleryPhoto" style={{backgroundImage:`url(${p.image})`}}><span>0{i+1}</span><a href="#contact" aria-label="Enquire about this style">↗</a></div><div className="galleryLabel"><div><small>{p.tag}</small><h3>{p.title}</h3></div><p>{p.desc}</p></div></article>)}</div></section>
+ <section className="servicesSection" id="services"><div className="sectionKicker">04 / WHAT WE DO</div><h2>Every detail,<br/><em>in harmony.</em></h2><div className="serviceGrid"><article className="serviceCard"><div className="serviceNo">01</div><div className="lineIcon">⌂</div><h3>Residential interiors</h3><p>Homes shaped around your routines, preferences and the way you want to live.</p><a href="#estimator">Explore service ↗</a></article><article className="serviceCard"><div className="serviceNo">02</div><div className="lineIcon">▱</div><h3>Commercial spaces</h3><p>Workplaces and customer-facing environments with clarity, character and purpose.</p><a href="#estimator">Explore service ↗</a></article><article className="serviceCard"><div className="serviceNo">03</div><div className="lineIcon">◈</div><h3>2D & 3D design</h3><p>Space planning and visualisation to help you make confident decisions before execution.</p><a href="#estimator">Explore service ↗</a></article><article className="serviceCard"><div className="serviceNo">04</div><div className="lineIcon">▦</div><h3>Materials & surfaces</h3><p>WPC louvers, fluted panels, UV marble sheets and decorative surface solutions.</p><a href="#materials">Explore materials ↗</a></article></div></section>
+ <section className="materialsSection" id="materials"><div className="materialsVisual"><div className="materialTile tileOne"/><div className="materialTile tileTwo"/><div className="materialTile tileThree"/></div><div className="materialsCopy"><div className="sectionKicker">05 / MATERIAL LIBRARY</div><h2>Texture is<br/><em>the detail.</em></h2><p>From subtle grooves to statement surfaces, the right material gives a room its identity.</p><div className="materialList"><span>WPC & wood-finish louvers</span><span>Fluted & charcoal panels</span><span>UV marble & decorative sheets</span><span>Ceiling and wall finishes</span></div><a className="button buttonOutline" href="#contact">Request the material catalogue ↗</a></div></section>
+ <section className="estimatorSection" id="estimator"><div className="sectionKicker">06 / COST & DESIGN PLANNER</div><div className="estimatorGrid"><div><h2>Make the first<br/><em>plan with clarity.</em></h2><p className="lead">Explore an initial planning figure, then send your brief to our team for a measured estimate.</p><p className="finePrint">All figures are indicative planning references only. Final pricing depends on measurements, design complexity, materials, site conditions and confirmed scope. Confirm current rates with our team before proceeding.</p><div className="plannerSteps"><span>01 Select a service</span><span>02 Adjust the scale</span><span>03 Discuss the brief</span></div></div><div className="estimatorForm planner"><div className="modeSwitch">{["2D Design","3D Design","Interior Execution"].map(m=><button key={m} className={mode===m?"modeActive":""} onClick={()=>setMode(m)}>{m}</button>)}</div><div className="plannerValue"><small>{mode==="Interior Execution"?"APPROXIMATE BUILT-UP AREA":mode==="3D Design"?"NUMBER OF ROOMS":"DESIGN REQUIREMENT"}</small><strong>{mode==="Interior Execution"?area.toLocaleString("en-IN")+" sq.ft.":mode==="3D Design"?rooms+" rooms":"2D layout / planning"}</strong></div>{mode==="Interior Execution"?<label className="rangeLabel">Area <input type="range" min="400" max="4000" step="50" value={area} onChange={e=>setArea(+e.target.value)}/><span>400 sq.ft. <b>4,000 sq.ft.</b></span></label>:mode==="3D Design"?<label className="rangeLabel">Rooms <input type="range" min="1" max="10" value={rooms} onChange={e=>setRooms(+e.target.value)}/><span>1 room <b>10 rooms</b></span></label>:<p className="plannerHint">2D layouts are scoped by room count, drawing detail and site requirements. Send your brief for a tailored fee.</p>}<label>Property type<select value={property} onChange={e=>setProperty(e.target.value)}><option>Apartment</option><option>Independent house</option><option>Villa</option><option>Office</option><option>Retail / commercial</option></select></label><label>Expected budget<select value={budget} onChange={e=>setBudget(e.target.value)}><option>Not decided yet</option><option>Below ₹5 lakh</option><option>₹5–10 lakh</option><option>₹10–20 lakh</option><option>₹20–35 lakh</option><option>₹35 lakh+</option></select></label><div className="estimateResult"><small>INDICATIVE STARTING FIGURE</small><strong>{mode==="2D Design"?"Let's scope this together":mode==="3D Design"?"₹"+estimate.toLocaleString("en-IN"):"₹"+estimate.toLocaleString("en-IN")+" – ₹"+Math.round(estimate*1.25).toLocaleString("en-IN")}</strong><span>{mode==="3D Design"?"Calculated at ₹4,999 per room, based on the demo's reference rate.":mode==="Interior Execution"?"Illustrative range using ₹1,500–₹1,875 per sq.ft. from the demo planner; not a quotation.":"Pricing depends on drawing scope and room count; request a tailored estimate."}</span></div><label className="fullField">Your name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Name"/></label><label className="fullField">Phone number<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+91" inputMode="tel"/></label><button className="button buttonGold submitButton" onClick={send}>Send this project brief <span>↗</span></button></div></div></section>
+ <section className="processSection"><div className="sectionKicker">07 / THE JOURNEY</div><h2>From first thought<br/><em>to final detail.</em></h2><div className="processGrid"><div><b>01</b><h3>Understand</h3><p>We learn about your space, needs, preferences and budget.</p></div><div><b>02</b><h3>Visualise</h3><p>We develop layouts, design direction and 3D views to align on the vision.</p></div><div><b>03</b><h3>Specify</h3><p>We align measurements, materials, finishes, scope and estimate.</p></div><div><b>04</b><h3>Execute</h3><p>We coordinate the agreed work through to completion.</p></div></div></section>
+ <section className="contactSection" id="contact"><div className="contactOrb"/><div className="sectionKicker">08 / START A CONVERSATION</div><h2>Your space.<br/><em>Our next story.</em></h2><p>Tell us what you're imagining. We'll take it from there.</p><div className="contactActions"><a className="button buttonGold" href={WA+encodeURIComponent("Hello House Journal, I'd like to discuss an interior project.")}>WhatsApp House Journal ↗</a><a className="button buttonOutline" href="https://www.instagram.com/_house_journal_/" target="_blank" rel="noreferrer">Follow on Instagram ↗</a></div><div className="contactDetails"><span>CHENNAI · TAMIL NADU</span><span>INTERIORS THAT INSPIRE LIVING</span></div></section>
+ <footer className="footer"><a className="brand" href="#top"><span className="brandSymbol">H<span>J</span></span><span className="brandWords">HOUSE JOURNAL<small>INTERIORS THAT INSPIRE LIVING</small></span></a><p>Thoughtful interiors. Distinctive materials. Spaces that feel like yours.</p><div><a href="#work">Portfolio</a><a href="#services">Services</a><a href="#estimator">Cost planner</a><a href="https://www.instagram.com/_house_journal_/" target="_blank" rel="noreferrer">Instagram ↗</a></div><small>© 2026 HOUSE JOURNAL. ALL RIGHTS RESERVED.</small></footer><a className="floatingWhatsApp" href={WA+encodeURIComponent("Hi House Journal, I'd like to discuss a project.")} aria-label="WhatsApp">↗</a>
+ </main>
 }
